@@ -1,0 +1,2 @@
+# Left out of the downloads (ZIP, and updates in scripts/start.mjs): not needed to run Djari.
+demo/*.mp4 export-ignore

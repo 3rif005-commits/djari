@@ -52,7 +52,13 @@ if (!process.env.DJARI_NO_UPDATE) {
       try {
         const res = await fetch(rel.tarball_url, { signal: AbortSignal.timeout(300000) });
         if (!res.ok) throw new Error(`GitHub a répondu ${res.status}`);
-        writeFileSync(join(tmp, "djari.tar.gz"), Buffer.from(await res.arrayBuffer()));
+        const parts = []; let got = 0, shown = 0;
+        for await (const part of res.body) {
+          parts.push(part); got += part.length;
+          if (got - shown > 256 * 1024) { shown = got; process.stdout.write(`\r  ${(got / 1048576).toFixed(1)} Mo`); }
+        }
+        process.stdout.write(`\r  ${(got / 1048576).toFixed(1)} Mo\n`);
+        writeFileSync(join(tmp, "djari.tar.gz"), Buffer.concat(parts));
         const x = spawnSync("tar", ["-xzf", "djari.tar.gz"], { cwd: tmp, stdio: "inherit" });
         if (x.status !== 0) throw new Error("le fichier téléchargé n'a pas pu être ouvert");
         const top = readdirSync(tmp).find((f) => f !== "djari.tar.gz" && statSync(join(tmp, f)).isDirectory());
