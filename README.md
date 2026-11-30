@@ -21,12 +21,20 @@ Ensuite Djari s'ouvre tout seul dans le navigateur, à l'adresse http://localhos
 
 ## Où sont mes fichiers ?
 
-Dans le dossier **`workspace`** à l'intérieur du dossier Djari. Quelques fichiers d'exemple y sont déjà, pour essayer.
+Dans **Documents → Djari → workspace**. Quelques fichiers d'exemple y sont déjà, pour essayer.
+Ce dossier est séparé de l'app : une mise à jour ne le touche jamais.
 Rien ne part sur Internet, sauf les questions posées à l'IA (sans vos données).
+
+## Mises à jour
+
+À chaque lancement, Djari regarde s'il existe une nouvelle version. Si oui, il vous la présente et demande :
+**« Mettre à jour maintenant ? (O/N) »**
+- **O** : il télécharge et installe la mise à jour, puis s'ouvre. Vos fichiers et votre clé sont gardés.
+- **N** : il s'ouvre dans la version actuelle, et redemandera au prochain lancement.
 
 ## L'IA
 
-Les réglages sont dans le fichier **`.env`** du dossier Djari (créé au premier lancement) :
+Les réglages sont dans le fichier **Documents → Djari → `.env`** (créé au premier lancement) :
 
 ```
 DJARI_MODEL_KEY=votre-clé
@@ -41,7 +49,7 @@ N'importe quel fournisseur compatible OpenAI convient : changez l'adresse et le 
 
 - **« Djari a besoin de Node.js »** : installez Node.js (étape 1), puis fermez et relancez `start.bat`.
 - **« Le port 5174 est peut-être déjà utilisé »** : Djari tourne déjà dans une autre fenêtre ; utilisez-la, ou fermez-la.
-- **L'IA dit que la clé est refusée** : corrigez `DJARI_MODEL_KEY` dans `.env`, puis relancez.
+- **L'IA dit que la clé est refusée** : corrigez `DJARI_MODEL_KEY` dans Documents → Djari → `.env`, puis relancez.
 
 ## Pour les développeurs
 
