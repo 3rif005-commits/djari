@@ -39,6 +39,8 @@ move(".env", ENV);
 // 1. A newer version on GitHub: say so, and install it only if the person agrees.
 const version = JSON.parse(readFileSync("package.json", "utf8")).version;
 const newer = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+/** The installed packages, without Djari's own version number. */
+const deps = () => { const l = JSON.parse(readFileSync("package-lock.json", "utf8")); delete l.version; if (l.packages?.[""]) delete l.packages[""].version; return JSON.stringify(l); };
 if (!process.env.DJARI_NO_UPDATE) {
   const rel = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { signal: AbortSignal.timeout(6000), headers: { accept: "application/vnd.github+json" } })
     .then((r) => (r.ok ? r.json() : null), () => null); // offline, or GitHub not answering: start as is
@@ -64,7 +66,7 @@ if (!process.env.DJARI_NO_UPDATE) {
         const top = readdirSync(tmp).find((f) => f !== "djari.tar.gz" && statSync(join(tmp, f)).isDirectory());
         if (!top || !existsSync(join(tmp, top, "package.json"))) throw new Error("le fichier téléchargé n'est pas Djari");
         console.log("Installation…");
-        const src = join(tmp, top), lock = readFileSync("package-lock.json", "utf8");
+        const src = join(tmp, top), lock = deps();
         for (const name of readdirSync(src)) {
           if (["node_modules", "dist", "workspace", ".env"].includes(name)) continue;
           const from = join(src, name);
@@ -74,7 +76,7 @@ if (!process.env.DJARI_NO_UPDATE) {
           cpSync(from, name, { recursive: true });
         }
         rmSync("dist", { recursive: true, force: true }); // prepared again below, from the new code
-        if (readFileSync("package-lock.json", "utf8") !== lock) run("npm", ["ci", "--no-audit", "--no-fund"]);
+        if (deps() !== lock) run("npm", ["ci", "--no-audit", "--no-fund"]); // only when the packages changed, not just the version
         console.log(`Djari est à jour (${latest}).`);
       } catch (e) {
         console.error(`La mise à jour n'a pas pu se faire (${e.message}). Djari démarre dans sa version actuelle.`);
