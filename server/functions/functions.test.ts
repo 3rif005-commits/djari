@@ -458,7 +458,7 @@ describe("the agent (D4.12 chat tests): data-blind, step by step", () => {
     const m = d.functions.model;
     d.functions.model = null;
     try {
-      expect((await d.app.inject({ method: "POST", url: "/api/agent/run", payload: { request: "x" } })).json().error).toContain("NEBIUS_API_KEY");
+      expect((await d.app.inject({ method: "POST", url: "/api/agent/run", payload: { request: "x" } })).json().error).toContain("DJARI_MODEL_KEY");
     } finally { d.functions.model = m; }
   });
 });

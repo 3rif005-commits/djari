@@ -67,7 +67,7 @@ export class Functions {
 
   /** Ask the agent to do something, with the functions. */
   async agent(request: string, opts: AgentOptions = {}): Promise<AgentRun> {
-    if (!this.model) throw new FunctionError("The agent needs a model: put NEBIUS_API_KEY=… (or NVIDIA_API_KEY=…) in the project's .env file (or the environment) and restart.");
+    if (!this.model) throw new FunctionError("The agent needs a model: put DJARI_MODEL_KEY=…, DJARI_MODEL_URL=… and DJARI_MODEL=… in the project's .env file (or the environment) and restart.");
     if (typeof request !== "string" || !request.trim()) throw new FunctionError("Say what the agent should do.");
     return runAgent(this, this.model, request.trim(), opts);
   }

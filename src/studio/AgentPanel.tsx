@@ -133,7 +133,7 @@ export function AgentPanel({ m, skill, draft, tests, results, onKeepTest, onRemo
     <section className="runner agent" aria-label="Test with the agent">
       <h3><Bot size={15} aria-hidden /> Test with the agent {draft && <span className="tag draft">v{subject.version}</span>}</h3>
       <p className="pf-help">
-        {model?.ready ? <>Model <code>{model.model}</code>. </> : model ? <b className="ag-bad">No model: put NEBIUS_API_KEY=… in the project's .env file and restart. </b> : null}
+        {model?.ready ? <>Model <code>{model.model}</code>. </> : model ? <b className="ag-bad">No model: put DJARI_MODEL_KEY, DJARI_MODEL_URL and DJARI_MODEL in the project's .env file and restart. </b> : null}
         Ask for something as you would ask the AI; see whether it gets it done with <code>{subject.label}</code>{skill ? ", using only its functions" : ""}. It sees names, types and counts only.
         Calls that would ask are approved for the test; writes keep nothing.
       </p>

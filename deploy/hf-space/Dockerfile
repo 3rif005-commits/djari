@@ -1,7 +1,7 @@
 # Djari, hosted test copy. This public Space holds only this file: Djari's code is
 # downloaded at build time from a private repository, with the HF_TOKEN secret.
 # Runtime settings come from the Space's secrets and variables:
-#   DJARI_PASSWORD, NEBIUS_API_KEY (the model key), DJARI_MODEL_URL, DJARI_MODEL
+#   DJARI_PASSWORD, DJARI_MODEL_KEY (the model key), DJARI_MODEL_URL, DJARI_MODEL
 FROM node:20-bookworm-slim
 
 USER 1000

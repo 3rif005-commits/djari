@@ -284,7 +284,7 @@ export function Chat({ id, shown, ready, onChange }: { id: string; shown: boolea
       </div>
       <Composer value={input} onChange={setInput} onSend={() => void send()} onStop={() => abort.current?.abort()} running={running}
         disabled={waiting} canAsk={ready}
-        placeholder={waiting ? "Answer the prompt above first." : !ready ? "No model (put NEBIUS_API_KEY=… in .env). ! runs a function without it." : "Ask the AI… (@ note · / skill · ! run a function)"}
+        placeholder={waiting ? "Answer the prompt above first." : !ready ? "No model (put DJARI_MODEL_KEY=… in .env). ! runs a function without it." : "Ask the AI… (@ note · / skill · ! run a function)"}
         box={box} mode={conv.mode} onMode={() => void cycleMode()} writingIn={writing?.title} panels={panels}
         completer={completer} prompt={prompt?.label ?? null} history={history}
         onCancelPrompt={() => { prompt?.onCancel?.(); setPrompt(null); setInput(""); }} />

@@ -201,7 +201,7 @@ export class Conversations {
     await writeAtomic(join(this.dir, `${c.id}.json`), JSON.stringify(c));
   }
   private model(): Model {
-    if (!this.fns.model) throw new FunctionError("The agent needs a model: put NEBIUS_API_KEY=… (or NVIDIA_API_KEY=…) in the project's .env file (or the environment) and restart.");
+    if (!this.fns.model) throw new FunctionError("The agent needs a model: put DJARI_MODEL_KEY=…, DJARI_MODEL_URL=… and DJARI_MODEL=… in the project's .env file (or the environment) and restart.");
     return this.fns.model;
   }
 

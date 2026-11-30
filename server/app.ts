@@ -296,7 +296,7 @@ export async function createServer(root: string, opts: { logger?: boolean; maxFi
   app.post<CP & { Body: { request?: unknown; mode?: Mode; writingIn?: unknown } }>("/api/conversations/:id/ask", async (req, reply) => {
     const c = conversations.get(req.params.id);
     if (!c) return reply.code(404).send({ error: "There is no such conversation." });
-    if (!functions.model) return reply.code(503).send({ error: "The agent needs a model: put NEBIUS_API_KEY=… (or NVIDIA_API_KEY=…) in the project's .env file (or the environment) and restart." });
+    if (!functions.model) return reply.code(503).send({ error: "The agent needs a model: put DJARI_MODEL_KEY=…, DJARI_MODEL_URL=… and DJARI_MODEL=… in the project's .env file (or the environment) and restart." });
     const request = typeof req.body?.request === "string" ? req.body.request : "";
     const mode = req.body?.mode && MODES.includes(req.body.mode) ? req.body.mode : undefined;
     const writingIn = typeof req.body?.writingIn === "string" ? req.body.writingIn : undefined;
@@ -348,7 +348,7 @@ export async function createServer(root: string, opts: { logger?: boolean; maxFi
     const sk = typeof req.body?.skill === "string" ? skills.entry(req.body.skill) : undefined;
     const sv = sk ? (req.body?.skillDraft ? sk.draft : sk.active) ?? sk.draft ?? sk.active : undefined;
     const skill = sv ? { id: sv.id, instructions: sv.instructions, functions: sv.functions } : undefined;
-    if (!functions.model) return reply.code(503).send({ error: "The agent needs a model: put NEBIUS_API_KEY=… (or NVIDIA_API_KEY=…) in the project's .env file (or the environment) and restart." });
+    if (!functions.model) return reply.code(503).send({ error: "The agent needs a model: put DJARI_MODEL_KEY=…, DJARI_MODEL_URL=… and DJARI_MODEL=… in the project's .env file (or the environment) and restart." });
     if (!request.trim()) return reply.code(400).send({ error: "Say what the agent should do." });
     const abort = new AbortController();
     reply.hijack();

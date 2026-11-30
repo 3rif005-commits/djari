@@ -128,7 +128,7 @@ function ModelSection() {
         <div><dt>Model</dt><dd>{m ? m.model ?? "none" : "…"}</dd></div>
         <div><dt>Ready</dt><dd>{m ? (m.ready ? "yes" : "no") : "…"}</dd></div>
       </dl>
-      <p className="pf-help">It is set in the project's <code>.env</code> file: <code>NEBIUS_API_KEY=…</code> (or <code>NVIDIA_API_KEY=…</code>), and <code>DJARI_MODEL=…</code> to choose one. Restart the app after a change.</p>
+      <p className="pf-help">It is set in the project's <code>.env</code> file: <code>DJARI_MODEL_KEY=…</code> (the provider's key), <code>DJARI_MODEL_URL=…</code> (its address) and <code>DJARI_MODEL=…</code> (the model name). Restart the app after a change.</p>
     </section>
   );
 }

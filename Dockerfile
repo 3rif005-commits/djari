@@ -1,7 +1,7 @@
 # Djari, hosted test copy (Hugging Face Space, Docker). One container: the server
 # serves the built app and the API on port 7860, behind DJARI_PASSWORD.
 # Settings come from the Space's secrets and variables: DJARI_PASSWORD,
-# NEBIUS_API_KEY (the model key), DJARI_MODEL_URL, DJARI_MODEL.
+# DJARI_MODEL_KEY (the model key), DJARI_MODEL_URL, DJARI_MODEL.
 FROM node:20-bookworm-slim
 
 # Hugging Face runs the container as user 1000.
