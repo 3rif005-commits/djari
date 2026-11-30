@@ -1,0 +1,9 @@
+node_modules
+dist
+workspace
+.env
+.git
+*.zip
+demo/*.mp4
+demo/kit/exports-from-demo
+fixtures/sales-50k.csv

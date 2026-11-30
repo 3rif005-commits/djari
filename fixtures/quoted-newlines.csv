@@ -1,0 +1,7 @@
+id,name,address,amount,paid
+00101,"Smith, Jane","12 High St
+Flat 2",1250.00,true
+00102,"O""Brien",,980.5,false
+00103,Lee,"Line 1
+Line 2
+Line 3",-40,TRUE

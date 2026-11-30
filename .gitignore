@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.index/
+*.local
+workspace/
+fixtures/sales-50k.csv
+.env
+*.zip
